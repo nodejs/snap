@@ -1,5 +1,5 @@
 name: node
-version: '26.14.0'
+version: '26.15.0'
 summary: Node.js
 description: |
   A JavaScript runtime built on Chrome's V8 JavaScript engine. Node.js uses an event-driven, non-blocking I/O model that makes it lightweight and efficient. Node.js' package ecosystem, npm, is the largest ecosystem of open source libraries in the world. https://nodejs.org/
@@ -31,16 +31,16 @@ parts:
     override-pull: |
       case "$CRAFT_ARCH_BUILD_FOR" in
         amd64)
-          archive="node-v26.14.0-linux-x64.tar.xz"
-          checksum="9d71dc178e15eb59247e7acfc863b1ad501d0c8feffbec81ff775d43cfb0e8f1"
+          archive="node-v26.15.0-linux-x64.tar.xz"
+          checksum="8cca2e7a67e8e7d21ba7929638b18c5ad1c77a3229c1105b687dd1522b7c3fc6"
           ;;
         arm64)
-          archive="node-v26.14.0-linux-arm64.tar.xz"
-          checksum="99064162db575e6a4cf77a6c34ea278b41d535808078766ec6ebd833915e872b"
+          archive="node-v26.15.0-linux-arm64.tar.xz"
+          checksum="9e5b85bcf94d014fa1790a3215f9d72974ad5832fa9f9b9459fa01d415fd30af"
           ;;
         s390x)
-          archive="node-v26.14.0-linux-s390x.tar.xz"
-          checksum="b34a77432d1cfe413958a2ebfe0c24fc10e4ef2c291fda5916670852cdb4b696"
+          archive="node-v26.15.0-linux-s390x.tar.xz"
+          checksum="b0d7c8300c34e5695cf4fe50bca3f8613f89461835a7787f32f71db7b933fd2b"
           ;;
         armhf)
           if [ "source" != "prebuilt" ]; then
@@ -55,7 +55,7 @@ parts:
           ;;
       esac
       cd "$CRAFT_PART_SRC"
-      curl -sSL --show-error --fail --proto '=https' --tlsv1.2         --output "$archive" "https://nodejs.org/download/release/v26.14.0/$archive"
+      curl -sSL --show-error --fail --proto '=https' --tlsv1.2         --output "$archive" "https://nodejs.org/download/release/v26.15.0/$archive"
       echo "$checksum  $archive" | sha256sum --check --strict -
       tar -xJf "$archive" --strip-components=1
       rm "$archive"
@@ -108,9 +108,9 @@ parts:
         exit 0
       fi
       cd "$CRAFT_PART_SRC"
-      archive="node-v26.14.0.tar.xz"
-      curl -sSL --show-error --fail --proto '=https' --tlsv1.2         --output "$archive" "https://nodejs.org/download/release/v26.14.0/$archive"
-      echo "41986f2c0cca26730f1861865b4f2ef51b15abc16865f564ca20f87010aad622  $archive" | sha256sum --check --strict -
+      archive="node-v26.15.0.tar.xz"
+      curl -sSL --show-error --fail --proto '=https' --tlsv1.2         --output "$archive" "https://nodejs.org/download/release/v26.15.0/$archive"
+      echo "b41e7fba2d7ecb25d3a6155bb6a4308023ac1df783e05ae078d3e24340235f4b  $archive" | sha256sum --check --strict -
       tar -xJf "$archive" --strip-components=1
       rm "$archive"
     override-build: |
