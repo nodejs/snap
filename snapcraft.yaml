@@ -1,5 +1,5 @@
 name: node
-version: '28.0.0-nightly2027010181335c4b'
+version: '28.0.0-nightly2027010242b53c0d'
 summary: Node.js
 description: |
   A JavaScript runtime built on Chrome's V8 JavaScript engine. Node.js uses an event-driven, non-blocking I/O model that makes it lightweight and efficient. Node.js' package ecosystem, npm, is the largest ecosystem of open source libraries in the world. https://nodejs.org/
@@ -31,16 +31,16 @@ parts:
     override-pull: |
       case "$CRAFT_ARCH_BUILD_FOR" in
         amd64)
-          archive="node-v28.0.0-nightly2027010181335c4b9b-linux-x64.tar.xz"
-          checksum="3a9b3b241d1d46b532f31a57d697b6e14caa24cc52750d7dd571e810552d1e49"
+          archive="node-v28.0.0-nightly2027010242b53c0dbd-linux-x64.tar.xz"
+          checksum="02d075479efe4ccbb15e671e453ea9a9aba9e51a3ab38bc05c40484e7a9f4b6a"
           ;;
         arm64)
-          archive="node-v28.0.0-nightly2027010181335c4b9b-linux-arm64.tar.xz"
-          checksum="581e81a37b8351bdd6c1080b5070253234ce08291c2ebc07ed31f138d7739ead"
+          archive="node-v28.0.0-nightly2027010242b53c0dbd-linux-arm64.tar.xz"
+          checksum="68307ebacd82c7e12c303551d1ec5effde56e81924e56a251d166b8c6683b143"
           ;;
         s390x)
-          archive="node-v28.0.0-nightly2027010181335c4b9b-linux-s390x.tar.xz"
-          checksum="1339b9ce5d4377930fb6a3ab0b056b88da938bdcb2d3537405bf0713f125268b"
+          archive="node-v28.0.0-nightly2027010242b53c0dbd-linux-s390x.tar.xz"
+          checksum="9691ed04f765a714b464868b1d69fcf13bb8778d5c080ae739532800aa67d5a5"
           ;;
         armhf)
           if [ "source" != "prebuilt" ]; then
@@ -55,7 +55,7 @@ parts:
           ;;
       esac
       cd "$CRAFT_PART_SRC"
-      curl -sSL --show-error --fail --proto '=https' --tlsv1.2         --output "$archive" "https://nodejs.org/download/nightly/v28.0.0-nightly2027010181335c4b9b/$archive"
+      curl -sSL --show-error --fail --proto '=https' --tlsv1.2         --output "$archive" "https://nodejs.org/download/nightly/v28.0.0-nightly2027010242b53c0dbd/$archive"
       echo "$checksum  $archive" | sha256sum --check --strict -
       tar -xJf "$archive" --strip-components=1
       rm "$archive"
@@ -108,9 +108,9 @@ parts:
         exit 0
       fi
       cd "$CRAFT_PART_SRC"
-      archive="node-v28.0.0-nightly2027010181335c4b9b.tar.xz"
-      curl -sSL --show-error --fail --proto '=https' --tlsv1.2         --output "$archive" "https://nodejs.org/download/nightly/v28.0.0-nightly2027010181335c4b9b/$archive"
-      echo "50ba2b5d2237913224776437a3302538ae5beffefdcdd3dc06af1cd2db09c7eb  $archive" | sha256sum --check --strict -
+      archive="node-v28.0.0-nightly2027010242b53c0dbd.tar.xz"
+      curl -sSL --show-error --fail --proto '=https' --tlsv1.2         --output "$archive" "https://nodejs.org/download/nightly/v28.0.0-nightly2027010242b53c0dbd/$archive"
+      echo "ca5118632e1afc5c7aac7c7388709ac24b1df1068f82c1670ccde9c7af4ab779  $archive" | sha256sum --check --strict -
       tar -xJf "$archive" --strip-components=1
       rm "$archive"
     override-build: |
@@ -122,7 +122,7 @@ parts:
       [ -n "$rust_version" ] || { echo "rust-version not found in deps/crates/Cargo.toml" >&2; exit 1; }
       rustup toolchain install "$rust_version" --profile minimal
       rustup default "$rust_version"
-      ./configure --verbose --prefix=/ --release-urlbase=https://nodejs.org/download/nightly/ --tag=nightly2027010181335c4b9b --v8-enable-temporal-support
+      ./configure --verbose --prefix=/ --release-urlbase=https://nodejs.org/download/nightly/ --tag=nightly2027010242b53c0dbd --v8-enable-temporal-support
       craftctl default
       mkdir -p "$CRAFT_PART_INSTALL/etc"
       echo "prefix = /usr/local" >> "$CRAFT_PART_INSTALL/etc/npmrc"
